@@ -7,36 +7,41 @@
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
 <title>mychat</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--g:#008069;--g2:#25d366;--bg:#efeae2;--pn:#fff;--tx:#111b21;--mu:#667781;--ln:#e9edef;--me:#d9fdd3;--th:#fff;--hd:#008069;--in:#f0f2f5}
-@media(prefers-color-scheme:dark){:root{--bg:#0b141a;--pn:#111b21;--tx:#e9edef;--mu:#8696a0;--ln:#222d34;--me:#005c4b;--th:#202c33;--hd:#202c33;--in:#202c33}}
+:root{--g:#008069;--g2:#25d366;--bg:#efeae2;--dot:#0000000a;--pn:#fff;--tx:#111b21;--mu:#667781;--ln:#e9edef;--me:#d9fdd3;--th:#fff;--hd:#008069;--in:#f0f2f5}
+@media(prefers-color-scheme:dark){:root{--bg:#0b141a;--dot:#ffffff08;--pn:#111b21;--tx:#e9edef;--mu:#8696a0;--ln:#222d34;--me:#005c4b;--th:#202c33;--hd:#1f2c34;--in:#202c33;--g:#00a884}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;font-family:Inter,system-ui,sans-serif;background:var(--pn);color:var(--tx)}
 .s{height:100dvh;display:flex;flex-direction:column}.s[hidden]{display:none}
-.hero{background:var(--g);color:#fff;padding:calc(48px + env(safe-area-inset-top)) 24px 40px;text-align:center}
-.logo{width:72px;height:72px;border-radius:50%;background:#fff;color:var(--g);font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.hero{background:var(--hd);color:#fff;padding:calc(48px + env(safe-area-inset-top)) 24px 40px;text-align:center}
+.logo{width:76px;height:76px;border-radius:50%;background:#fff;color:#008069;font-size:36px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 .hero h1{margin:0;font-size:26px;font-weight:600}.hero p{margin:6px 0 0;opacity:.85;font-size:14px}
 .form{padding:28px 24px;display:flex;flex-direction:column;gap:14px;max-width:420px;width:100%;margin:0 auto}
 .form h2{margin:0;font-size:19px;font-weight:600}.form p{margin:0;color:var(--mu);font-size:14px;line-height:1.4}
 input{font:inherit;padding:14px;border:0;border-bottom:2px solid var(--g);background:var(--in);color:var(--tx);border-radius:8px 8px 0 0;width:100%;outline:0}
-.btn{background:var(--g2);color:#06251a;border:0;border-radius:26px;padding:14px;font:inherit;font-weight:600;margin-top:6px}
-#err{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));background:#b3261e;color:#fff;border-radius:10px;padding:12px;font-size:14px;z-index:9}
-#err:empty{display:none}
-.top{background:var(--hd);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600}
-.top .sp{flex:1}.top button{background:none;border:0;color:#fff;font:inherit;font-size:14px;font-weight:500;padding:6px}
-.av{width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
-.top .av{width:36px;height:36px;background:#ffffff33}
+.btn{background:var(--g2);color:#06251a;border:0;border-radius:26px;padding:14px;font:inherit;font-weight:600;margin-top:6px}.btn:disabled{opacity:.5}
+.lk{color:var(--g);text-align:center;font-size:14px;font-weight:500}
+#err{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));background:#b3261e;color:#fff;border-radius:10px;padding:12px;font-size:14px;z-index:9}#err:empty{display:none}
+.top{background:var(--hd);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;display:flex;align-items:center;gap:10px}
+.top h3{margin:0;font-size:21px;font-weight:600;flex:1}.top button{background:none;border:0;color:#fff;font:inherit;font-size:14px;font-weight:500;padding:6px 8px}
+.top .av{width:38px;height:38px;font-size:16px}.top b{display:block;font-size:16px;font-weight:600}.top small{display:block;font-size:12px;opacity:.8;min-height:14px}
+.av{width:48px;height:48px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;flex:none}
+.sr{padding:8px 12px;background:var(--pn)}.sr input{border:0;border-radius:22px;padding:10px 16px}
 #lst{flex:1;overflow:auto}
-.row{display:flex;gap:14px;align-items:center;padding:12px 16px}
-.row b{font-weight:500;font-size:16px;display:block}.row small{color:var(--mu);font-size:13px}
-.empty{padding:32px 24px;color:var(--mu);text-align:center;line-height:1.5}
-#ms{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:3px;background:var(--bg)}
+.row{display:flex;gap:14px;align-items:center;padding:10px 16px}.row:active{background:var(--in)}
+.w{flex:1;min-width:0;border-bottom:1px solid var(--ln);padding:6px 0 10px}
+.l1,.l2{display:flex;align-items:center;gap:8px}.l1 b{flex:1;font-weight:500;font-size:16px}
+.tm{font-size:12px;color:var(--mu)}.tm.on{color:var(--g2)}
+.l2 span{flex:1;color:var(--mu);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l2 em{font-style:normal;background:var(--g2);color:#06251a;font-size:12px;font-weight:600;min-width:20px;height:20px;border-radius:10px;padding:0 6px;display:flex;align-items:center;justify-content:center}
+.empty{padding:40px 24px;color:var(--mu);text-align:center;line-height:1.6}
+#ms{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:3px;background:var(--bg) radial-gradient(var(--dot) 1.5px,transparent 1.5px) 0 0/20px 20px}
+.dt{align-self:center;background:var(--th);color:var(--mu);font-size:12px;padding:4px 12px;border-radius:8px;margin:8px 0;box-shadow:0 1px 1px #0002}
 .b{max-width:80%;padding:6px 9px 4px;border-radius:9px;font-size:15px;line-height:1.35;word-wrap:break-word;white-space:pre-wrap;box-shadow:0 1px 1px #0002}
 .me{align-self:flex-end;background:var(--me);border-top-right-radius:2px}.th{align-self:flex-start;background:var(--th);border-top-left-radius:2px}
-.t{float:right;margin:8px 0 -2px 10px;font-size:11px;color:var(--mu);white-space:nowrap}.t i{font-style:normal;color:#53bdeb}
+.t{float:right;margin:8px 0 -2px 10px;font-size:11px;color:var(--mu);white-space:nowrap}.sn{font-style:normal;color:#53bdeb}.t i{font-style:normal}
 .bar{display:flex;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--bg)}
 .bar input{border:0;border-radius:24px;background:var(--pn);padding:12px 16px}
 .bar button{width:48px;flex:none;border:0;border-radius:50%;background:var(--g);color:#fff;font-size:20px}
@@ -44,64 +49,92 @@ input{font:inherit;padding:14px;border:0;border-bottom:2px solid var(--g);backgr
 </head>
 <body>
 <div id="err"></div>
+<section class="s" id="s-load"><div class="hero" style="flex:1;display:flex;flex-direction:column;justify-content:center"><div class="logo">&#128172;</div><h1>mychat</h1></div></section>
 <section class="s" id="s-phone" hidden><div class="hero"><div class="logo">&#128172;</div><h1>mychat</h1><p>Sirf apno ke liye</p></div>
-<div class="form"><h2>Phone number</h2><p>Apna number daalo (+91 ke saath)</p><input id="ph" type="tel" value="+91" inputmode="tel"><button class="btn" onclick="step1()">Aage badho</button></div></section>
+<div class="form"><h2>Phone number</h2><p>Apna number daalo (+91 ke saath)</p><input id="ph" type="tel" value="+91" inputmode="tel"><button class="btn" onclick="go(this,step1)">Aage badho</button></div></section>
 <section class="s" id="s-pin" hidden><div class="hero"><div class="logo">&#128172;</div><h1>mychat</h1></div>
-<div class="form"><h2>PIN daalo</h2><p>Apna 6 digit PIN</p><input id="pin" type="password" inputmode="numeric" maxlength="6"><button class="btn" onclick="login()">Login</button></div></section>
+<div class="form"><h2>PIN daalo</h2><p>Apna 6 digit PIN</p><input id="pin" type="password" inputmode="numeric" maxlength="6"><button class="btn" onclick="go(this,login)">Login</button><a class="lk" onclick="forgot()">PIN bhool gaye?</a></div></section>
 <section class="s" id="s-email" hidden><div class="hero"><div class="logo">&#128172;</div><h1>mychat</h1></div>
-<div class="form"><h2>Email verify karo</h2><p>Is email par 6 digit code aayega</p><input id="em" type="email" placeholder="name@gmail.com"><button class="btn" onclick="sendCode()">Code bhejo</button></div></section>
+<div class="form"><h2>Email verify karo</h2><p>Is email par 6 digit code aayega</p><input id="em" type="email" placeholder="name@gmail.com"><button class="btn" onclick="go(this,sendCode)">Code bhejo</button></div></section>
 <section class="s" id="s-code" hidden><div class="hero"><div class="logo">&#128172;</div><h1>mychat</h1></div>
-<div class="form"><h2>Code daalo</h2><p>Email par aaya code. Spam folder bhi dekho.</p><input id="cd" inputmode="numeric" maxlength="8"><button class="btn" onclick="verify()">Verify</button></div></section>
+<div class="form"><h2>Code daalo</h2><p>Email par aaya code. Spam folder bhi dekho.</p><input id="cd" inputmode="numeric" maxlength="8"><button class="btn" onclick="go(this,verify)">Verify</button></div></section>
 <section class="s" id="s-setup" hidden><div class="hero"><div class="logo">&#128172;</div><h1>mychat</h1></div>
-<div class="form"><h2>Account banao</h2><p>Apna naam aur 6 digit PIN chuno</p><input id="nm" placeholder="Tumhara naam"><input id="np" type="password" inputmode="numeric" maxlength="6" placeholder="6 digit PIN"><button class="btn" onclick="setup()">Account banao</button></div></section>
-<section class="s" id="s-list" hidden><div class="top"><span class="sp">mychat</span><button onclick="logout()">Logout</button></div><div id="lst"></div></section>
-<section class="s" id="s-chat" hidden><div class="top"><button onclick="back()" aria-label="Wapas" style="font-size:22px">&larr;</button><div class="av" id="ca"></div><span id="cn"></span></div><div id="ms"></div>
-<div class="bar"><input id="tx" placeholder="Message" onkeydown="if(event.key==='Enter')send()"><button onclick="send()" aria-label="Bhejo">&#10148;</button></div></section>
+<div class="form"><h2 id="sh">Account banao</h2><p>Naam aur 6 digit PIN chuno</p><input id="nm" placeholder="Tumhara naam"><input id="np" type="password" inputmode="numeric" maxlength="6" placeholder="6 digit PIN"><button class="btn" onclick="go(this,setup)">Aage badho</button></div></section>
+<section class="s" id="s-list" hidden><div class="top"><h3>mychat</h3><button id="ins" hidden onclick="inst()">Install</button><button onclick="logout()">Logout</button></div>
+<div class="sr"><input id="q" placeholder="Search" oninput="drawList()"></div><div id="lst"></div></section>
+<section class="s" id="s-chat" hidden><div class="top"><button onclick="back()" aria-label="Wapas" style="font-size:22px">&larr;</button><div class="av" id="ca"></div><div><b id="cn"></b><small id="cs"></small></div></div><div id="ms"></div>
+<div class="bar"><input id="tx" placeholder="Message" oninput="typ()" onkeydown="if(event.key==='Enter')send()"><button onclick="send()" aria-label="Bhejo">&#10148;</button></div></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const sb=supabase.createClient('https://vdcsjsmyobrxzwzlskkn.supabase.co','sb_publishable_ifXcFBJNo8RzlNEPW4CP6w_GmQ-98oz');
 const $=id=>document.getElementById(id);
-let me=null,phone='',email='',peer=null,sub=null,et;
+const go=async(b,f)=>{b.disabled=true;try{await f()}finally{b.disabled=false}};
+let me=null,phone='',email='',reset=false,peer=null,room=null,et,tt,lt=0,typing=false,ip=null,P={},all=[],online=new Set();
 const show=id=>document.querySelectorAll('.s').forEach(e=>e.hidden=e.id!==id);
 const msg=t=>{$('err').textContent=t||'';clearTimeout(et);if(t)et=setTimeout(()=>msg(''),5000)};
 const ini=n=>(n||'?').trim()[0].toUpperCase();
+const col=id=>`hsl(${[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%360} 45% 42%)`;
+const hm=d=>new Date(d).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+const dayL=d=>{const x=new Date(d).toDateString(),n=new Date();return x===n.toDateString()?'Aaj':x===new Date(n-864e5).toDateString()?'Kal':new Date(d).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'})};
+const tL=d=>{const l=dayL(d);return l==='Aaj'?hm(d):l==='Kal'?l:new Date(d).toLocaleDateString([],{day:'2-digit',month:'2-digit',year:'2-digit'})};
+const av=u=>{const a=document.createElement('div');a.className='av';a.textContent=ini(u.name);a.style.background=col(u.id);return a};
 async function step1(){phone=$('ph').value.replace(/[^\d+]/g,'');
  const{data:ok}=await sb.rpc('is_allowed',{p:phone});if(!ok)return msg('Ye number allowed nahi hai');
  const{data:em}=await sb.rpc('email_for_phone',{p:phone});if(em){email=em;show('s-pin')}else show('s-email')}
 async function login(){const{error}=await sb.auth.signInWithPassword({email,password:$('pin').value});if(error)return msg('PIN galat hai');boot()}
 async function sendCode(){email=$('em').value.trim().toLowerCase();const{error}=await sb.auth.signInWithOtp({email});if(error)return msg(error.message);show('s-code')}
-async function verify(){const{error}=await sb.auth.verifyOtp({email,token:$('cd').value.trim(),type:'email'});if(error)return msg('Code galat hai ya purana ho gaya');show('s-setup')}
+async function forgot(){const{error}=await sb.auth.signInWithOtp({email});if(error)return msg(error.message);show('s-code')}
+async function verify(){const{data,error}=await sb.auth.verifyOtp({email,token:$('cd').value.trim(),type:'email'});if(error)return msg('Code galat hai ya purana ho gaya');
+ const{data:ex}=await sb.from('profiles').select('id').eq('id',data.user.id).maybeSingle();reset=!!ex;
+ $('nm').style.display=reset?'none':'';$('sh').textContent=reset?'Naya PIN':'Account banao';show('s-setup')}
 async function setup(){const n=$('nm').value.trim(),p=$('np').value;
- if(!n||!/^\d{6}$/.test(p))return msg('Naam aur 6 digit PIN daalo');
+ if((!reset&&!n)||!/^\d{6}$/.test(p))return msg(reset?'6 digit PIN daalo':'Naam aur 6 digit PIN daalo');
  const{error:e1}=await sb.auth.updateUser({password:p});if(e1)return msg(e1.message);
- const{data:{user}}=await sb.auth.getUser();
- const{error:e2}=await sb.from('profiles').insert({id:user.id,phone,email,name:n});if(e2)return msg(e2.message);boot()}
+ if(!reset){const{data:{user}}=await sb.auth.getUser();const{error:e2}=await sb.from('profiles').insert({id:user.id,phone,email,name:n});if(e2)return msg(e2.message)}
+ boot()}
+async function prof(){const{data}=await sb.from('profiles').select('id,name,phone');P={};(data||[]).forEach(u=>P[u.id]=u)}
 async function boot(){const{data:{session}}=await sb.auth.getSession();if(!session)return show('s-phone');
- me=session.user.id;const{data:mp}=await sb.from('profiles').select('id').eq('id',me).maybeSingle();
- if(!mp){if(phone)return show('s-setup');await sb.auth.signOut();return show('s-phone')}
- listLoad();subscribe();show('s-list')}
-async function listLoad(){const{data}=await sb.from('profiles').select('id,name,phone').neq('id',me).order('name');const l=$('lst');l.innerHTML='';
- if(!data||!data.length){l.innerHTML='<div class="empty">Abhi koi contact nahi hai.<br>Dusre log signup karenge to yahan dikhenge.</div>';return}
- data.forEach(u=>{const d=document.createElement('div');d.className='row';
-  const a=document.createElement('div');a.className='av';a.textContent=ini(u.name);
-  const w=document.createElement('div');const b=document.createElement('b');b.textContent=u.name;const s=document.createElement('small');s.textContent=u.phone;w.append(b,s);
-  d.append(a,w);d.onclick=()=>openChat(u);l.append(d)})}
-async function openChat(u){peer=u;$('cn').textContent=u.name;$('ca').textContent=ini(u.name);$('ms').innerHTML='';show('s-chat');
- const{data}=await sb.from('messages').select('*').or(`and(sender_id.eq.${me},receiver_id.eq.${u.id}),and(sender_id.eq.${u.id},receiver_id.eq.${me})`).order('created_at');
- (data||[]).forEach(add);markSeen()}
-function add(m){if($('m'+m.id))return;const d=document.createElement('div');d.id='m'+m.id;d.className='b '+(m.sender_id===me?'me':'th');
- d.append(document.createTextNode(m.body));const t=document.createElement('span');t.className='t';
- t.append(new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));
- if(m.sender_id===me){const k=document.createElement('i');k.textContent=m.seen?' \u2713\u2713':' \u2713';if(!m.seen)k.style.color='inherit';t.append(k)}
- d.append(t);$('ms').append(d);$('ms').scrollTop=1e9}
-async function markSeen(){if(!peer)return;await sb.from('messages').update({seen:true}).eq('sender_id',peer.id).eq('receiver_id',me).eq('seen',false)}
+ me=session.user.id;await prof();
+ if(!P[me]){if(phone)return show('s-setup');await sb.auth.signOut();return show('s-phone')}
+ const{data:ms}=await sb.from('messages').select('*').order('created_at').limit(1000);all=ms||[];
+ drawList();connect();show('s-list')}
+function drawList(){const q=$('q').value.toLowerCase(),l=$('lst');l.innerHTML='';
+ const rows=Object.values(P).filter(u=>u.id!==me&&u.name.toLowerCase().includes(q)).map(u=>{const ms=all.filter(m=>m.sender_id===u.id||m.receiver_id===u.id);return{u,last:ms[ms.length-1],un:ms.filter(m=>m.receiver_id===me&&!m.seen).length}});
+ rows.sort((a,b)=>(b.last?+new Date(b.last.created_at):0)-(a.last?+new Date(a.last.created_at):0));
+ if(!rows.length){l.innerHTML='<div class="empty">Abhi koi contact nahi hai.<br>Dusre log signup karenge to yahan dikhenge.</div>';return}
+ rows.forEach(({u,last,un})=>{const d=document.createElement('div');d.className='row';
+  const w=document.createElement('div');w.className='w';
+  const l1=document.createElement('div');l1.className='l1';const nm=document.createElement('b');nm.textContent=u.name;const tm=document.createElement('span');tm.className='tm'+(un?' on':'');tm.textContent=last?tL(last.created_at):'';l1.append(nm,tm);
+  const l2=document.createElement('div');l2.className='l2';const pv=document.createElement('span');pv.textContent=last?(last.sender_id===me?'\u2713 ':'')+last.body:u.phone;l2.append(pv);
+  if(un){const e=document.createElement('em');e.textContent=un;l2.append(e)}
+  w.append(l1,l2);d.append(av(u),w);d.onclick=()=>openChat(u);l.append(d)})}
+function openChat(u){peer=u;typing=false;$('cn').textContent=u.name;const a=$('ca');a.textContent=ini(u.name);a.style.background=col(u.id);st();drawChat();show('s-chat');markSeen()}
+function st(){if(peer)$('cs').textContent=typing?'typing...':online.has(peer.id)?'online':''}
+function drawChat(){const box=$('ms');box.innerHTML='';let ld='';
+ all.filter(m=>m.sender_id===peer.id||m.receiver_id===peer.id).forEach(m=>{
+  const dl=dayL(m.created_at);if(dl!==ld){ld=dl;const c=document.createElement('div');c.className='dt';c.textContent=dl;box.append(c)}
+  const d=document.createElement('div');d.className='b '+(m.sender_id===me?'me':'th');d.append(document.createTextNode(m.body));
+  const t=document.createElement('span');t.className='t';t.append(hm(m.created_at));
+  if(m.sender_id===me){const k=document.createElement('i');k.textContent=m.seen?' \u2713\u2713':' \u2713';if(m.seen)k.className='sn';t.append(k)}
+  d.append(t);box.append(d)});box.scrollTop=1e9}
+async function markSeen(){if(!peer)return;const u=all.filter(m=>m.sender_id===peer.id&&m.receiver_id===me&&!m.seen);if(!u.length)return;u.forEach(m=>m.seen=true);drawList();
+ await sb.from('messages').update({seen:true}).eq('sender_id',peer.id).eq('receiver_id',me).eq('seen',false)}
 async function send(){const v=$('tx').value.trim();if(!v||!peer)return;$('tx').value='';
- const{data,error}=await sb.from('messages').insert({sender_id:me,receiver_id:peer.id,body:v}).select().single();if(error)return msg(error.message);add(data)}
-function subscribe(){if(sub)return;sub=sb.channel('m')
- .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>{const m=p.new;if(peer&&m.sender_id===peer.id&&m.receiver_id===me){add(m);markSeen()}})
- .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages'},p=>{const k=document.querySelector('#m'+p.new.id+' .t i');if(k&&p.new.seen){k.textContent=' \u2713\u2713';k.style.color='#53bdeb'}}).subscribe()}
-function back(){peer=null;show('s-list')}
+ const{data,error}=await sb.from('messages').insert({sender_id:me,receiver_id:peer.id,body:v}).select().single();if(error)return msg(error.message);
+ if(!all.some(m=>m.id===data.id))all.push(data);drawChat();drawList()}
+function typ(){if(room&&peer&&Date.now()-lt>1500){lt=Date.now();room.send({type:'broadcast',event:'typing',payload:{from:me,to:peer.id}})}}
+function connect(){if(room)return;
+ room=sb.channel('room',{config:{presence:{key:me}}});
+ room.on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>{const m=p.new;if(all.some(x=>x.id===m.id))return;all.push(m);
+   if(peer&&m.sender_id===peer.id&&m.receiver_id===me){drawChat();markSeen()}else if(peer&&m.sender_id===me&&m.receiver_id===peer.id)drawChat();drawList()})
+ .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages'},p=>{const m=all.find(x=>x.id===p.new.id);if(m){m.seen=p.new.seen;if(peer)drawChat();drawList()}})
+ .on('presence',{event:'sync'},()=>{online=new Set(Object.keys(room.presenceState()));st()})
+ .on('broadcast',{event:'typing'},({payload:p})=>{if(p.to===me&&peer&&p.from===peer.id){typing=true;st();clearTimeout(tt);tt=setTimeout(()=>{typing=false;st()},2000)}})
+ .subscribe(s=>{if(s==='SUBSCRIBED')room.track({t:Date.now()})})}
+async function back(){peer=null;await prof();drawList();show('s-list')}
 async function logout(){await sb.auth.signOut();location.reload()}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('ins').hidden=false});
+async function inst(){ip.prompt();await ip.userChoice;$('ins').hidden=true}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 boot();
 </script>
