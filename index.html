@@ -60,6 +60,15 @@ input,select,textarea{font:inherit;padding:14px;border:0;border-bottom:2px solid
 .sb{display:flex;gap:10px;overflow-x:auto;padding:4px 14px 14px}.sc{flex:none;width:112px;height:170px;border-radius:14px;background:var(--in);display:flex;flex-direction:column;align-items:center;padding:12px 6px;overflow:hidden}.sn2{margin-top:auto;font-size:13px;font-weight:500;color:#fff;text-shadow:0 1px 3px #000a;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sh{padding:14px 16px 8px;font-size:20px;font-weight:600}
 .si{display:flex;gap:18px;align-items:center;padding:14px 18px}.si i{font-style:normal;font-size:22px;width:28px;text-align:center}.si b{font-weight:500;font-size:16px;display:block}.si small{color:var(--mu);font-size:13px}
 #mn{position:fixed;right:10px;top:calc(56px + env(safe-area-inset-top));background:var(--pn);color:var(--tx);box-shadow:0 4px 16px #0006;border-radius:10px;z-index:8}#mn div{padding:14px 24px}
+.stg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:14px}.stc{background:var(--in);border-radius:14px;padding:16px 14px}.stc b{display:block;font-size:26px;font-weight:700}.stc span{color:var(--mu);font-size:12px}
+.tbs{display:flex;gap:8px;padding:0 14px 10px;overflow-x:auto}.tbs span{padding:8px 16px;border-radius:18px;font-size:14px;background:var(--in);color:var(--mu);white-space:nowrap}.tbs span.on{background:var(--g);color:#fff}
+.uc{background:var(--pn);border:1px solid var(--ln);border-radius:14px;margin:0 14px 10px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.uc .w2{flex:1;min-width:0}.uc b{font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.uc .fl2{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:13px;color:var(--mu)}.uc .fl2 span b{font-weight:500;color:var(--tx);font-size:13px}
+.chip{font-size:11px;padding:2px 9px;border-radius:10px;font-weight:600}.chip.on{background:#103629;color:#25d366}.chip.off{background:var(--in);color:var(--mu)}.chip.sus{background:#4a1515;color:#ff6b6b}
+.actrow{display:flex;gap:8px;margin-top:10px}.actrow button{flex:1;border:0;border-radius:10px;padding:8px;font-size:13px;font-weight:600}
+.bcx{background:var(--in);border-radius:14px;margin:0 14px 14px;padding:16px;display:flex;align-items:center;gap:12px}.bcx button{background:var(--g);color:#fff;border:0;border-radius:20px;padding:10px 18px;font-size:14px;font-weight:600;white-space:nowrap}
+.srbox{margin:0 14px 12px;padding:10px 16px;border-radius:22px;background:var(--in);border:0;width:calc(100% - 28px)}
 .opts{display:flex;flex-wrap:wrap;gap:14px;padding:24px 16px}.opt{flex:1 0 28%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--in);border-radius:16px;padding:22px 8px;font-size:14px}.opt i{font-style:normal;font-size:30px}.opt{position:relative;overflow:hidden}.opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;font-size:0}
 .cap{padding:8px 12px;background:#000}.cap input{border-radius:24px;border:0;background:#1f2c34;color:#fff;padding:14px 18px}.snd{display:flex;justify-content:space-between;align-items:center;padding:8px 14px calc(14px + env(safe-area-inset-bottom));background:#0b141a}.pill{background:#103629;color:#fff;padding:12px 18px;border-radius:24px;font-size:14px}.snd button{width:54px;height:54px;border-radius:50%;border:0;background:var(--g2);color:#06251a;font-size:22px}
 .at{width:44px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px}.at{position:relative}.at input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;font-size:0}#ak{position:fixed;inset:0;background:#0007;z-index:10;display:flex;align-items:center;justify-content:center}#ak .bx{background:var(--pn);color:var(--tx);border-radius:14px;padding:20px;width:min(340px,90%)}#ak b{display:block;margin-bottom:10px;font-weight:500}#ak .r{display:flex;justify-content:flex-end;gap:22px;margin-top:14px;font-weight:600;color:var(--g)}.mi{max-width:240px;max-height:300px;border-radius:8px;display:block;margin-bottom:4px}
@@ -226,7 +235,7 @@ function sub(k){const T={acc:'Account',prv:'Privacy',cht:'Chats',ntf:'Notificati
  if(k==='prv')tg('Show when I am online','ol');
  if(k==='cht'){sel('Theme','th',[['auto','System default'],['light','Light'],['dark','Dark']],setTh);sel('Chat wallpaper','wp',[['d','Default'],['p','Plain'],['g','Green'],['b','Blue']],v=>{try{localStorage.wp=v}catch(e){}})}
  if(k==='ntf'){tg('Message sound','ns');tg('Call ringtone','nr');it('Enable push notifications',enPush)}
- if(k==='hlp'){it('Test microphone',micTest);it('Test file picker',fileTest);if(ME_ROLE==='admin'||ME_ROLE==='support')it('Open control panel',openAdm);it('mychat: private messaging');it('Version 4.0')}
+ if(k==='hlp'){it('Test microphone',micTest);it('Test file picker',fileTest);if(ME_ROLE==='admin'||ME_ROLE==='support')it('Open control panel',openAdm);it('mychat: private messaging');it('Version 4.1')}
  show('s-sub')}
 let lp=false;const pins=()=>{try{return JSON.parse(localStorage.pins||'[]')}catch(e){return[]}},pn=id=>pins().includes(id)?1:0;
 function tp(id){const p=pins(),i=p.indexOf(id);i<0?p.push(id):p.splice(i,1);try{localStorage.pins=JSON.stringify(p)}catch(e){}lp=true;drawList();msg(i<0?'Chat pinned':'Chat unpinned',1)}
@@ -246,33 +255,53 @@ const VK='BHkvRQ8NW0eha_iymlv62ZG8zWJeYiiEpv1qcO3MM5slEgloYY6BTX3ahxquZN8l2nsqei
 const u8=b=>{const p='='.repeat((4-b.length%4)%4),x=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...x].map(c=>c.charCodeAt(0)))};
 async function contactSupport(){const t=await ask('Describe your issue. Support will see this message.','');if(!t)return;const{error}=await sb.from('support_messages').insert({user_id:me,body:t});msg(error?error.message:'Sent to support',!error)}
 function reportThis(kind,content){ask('Why are you reporting this?','').then(async reason=>{if(!reason)return;const{error}=await sb.from('reports').insert({kind,content,reason,reporter_id:me});msg(error?error.message:'Reported. Thank you.',!error)})}
-async function openAdm(){const l=$('adl');l.innerHTML='';
- if(ME_ROLE==='admin'){const{data:u}=await sb.from('profiles').select('id,name,phone,role,suspended,created_at').order('created_at',{ascending:false});
-  const{count:mc}=await sb.from('messages').select('id',{count:'exact',head:true});const{count:gc}=await sb.from('groups').select('id',{count:'exact',head:true});const{count:sc}=await sb.from('statuses').select('id',{count:'exact',head:true});
-  const sm=document.createElement('div');sm.className='hd2';sm.textContent=(u||[]).length+' users \u00b7 '+(mc||0)+' messages \u00b7 '+(gc||0)+' groups \u00b7 '+(sc||0)+' active statuses';l.append(sm);
-  const bc=document.createElement('div');bc.className='it';bc.innerHTML='<span>Send announcement to everyone</span>';bc.onclick=sendBroadcast;l.append(bc);
-  const h=document.createElement('div');h.className='hd2';h.textContent='Users';l.append(h);
-  (u||[]).filter(x=>x.role!=='admin'&&x.role!=='support').forEach(x=>{const d=document.createElement('div');d.className='row';const w=document.createElement('div');w.className='w';w.style.border='0';
-   const b=document.createElement('b');b.textContent=x.name+(x.suspended?' (suspended)':'');b.style.fontWeight=500;if(x.suspended)b.style.color='#e53935';
-   const m=document.createElement('div');m.style.cssText='color:var(--mu);font-size:13px';m.textContent=x.phone+' \u00b7 joined '+tL(x.created_at);w.append(b,m);
-   const btn=document.createElement('button');btn.className='add';btn.style.color=x.suspended?'var(--g)':'#e53935';btn.textContent=x.suspended?'Unsuspend':'Suspend';btn.onclick=async e=>{e.stopPropagation();await sb.from('profiles').update({suspended:!x.suspended}).eq('id',x.id);openAdm()};
-   d.append(av(x),w,btn);l.append(d)})}
- const rh=document.createElement('div');rh.className='hd2';rh.textContent='Reports';l.append(rh);
- const{data:rp}=await sb.from('reports').select('*').order('created_at',{ascending:false});
- if(!rp||!rp.length){const e=document.createElement('div');e.className='empty';e.textContent='No reports.';l.append(e)}
- (rp||[]).forEach(r=>{const d=document.createElement('div');d.className='row';const w=document.createElement('div');w.className='w';w.style.border='0';
-  const b=document.createElement('b');b.textContent='Report: '+r.reason;b.style.fontWeight=500;
-  const m=document.createElement('div');m.style.cssText='color:var(--mu);font-size:13px;white-space:pre-wrap';m.textContent='Reported content: '+(r.content||'(none)')+'\n'+tL(r.created_at)+' '+hm(r.created_at);
-  w.append(b,m);const btn=document.createElement('button');btn.className='add';btn.textContent='Resolve';btn.onclick=async e=>{e.stopPropagation();await sb.from('reports').delete().eq('id',r.id);openAdm()};
-  d.append(w,btn);l.append(d)});
- const ch=document.createElement('div');ch.className='hd2';ch.textContent='Contact support messages';l.append(ch);
- const{data:cm}=await sb.from('support_messages').select('*').order('created_at',{ascending:false});
- if(!cm||!cm.length){const e=document.createElement('div');e.className='empty';e.textContent='No messages.';l.append(e)}
- (cm||[]).forEach(r=>{const d=document.createElement('div');d.className='row';const w=document.createElement('div');w.className='w';w.style.border='0';
-  const b=document.createElement('b');b.textContent='From: '+(P[r.user_id]?dn(P[r.user_id]):r.user_id);b.style.fontWeight=500;
-  const m=document.createElement('div');m.style.cssText='color:var(--mu);font-size:13px;white-space:pre-wrap';m.textContent=r.body+'\n'+tL(r.created_at)+' '+hm(r.created_at);
-  w.append(b,m);d.append(w);l.append(d)});
- show('s-adm')}
+let admTab='users',admUsers=[];
+async function openAdm(){admTab=ME_ROLE==='admin'?'users':'reports';await loadAdm();show('s-adm')}
+async function loadAdm(){const l=$('adl');l.innerHTML='';
+ let mc=0,gc=0,sc=0,uc=0;
+ if(ME_ROLE==='admin'){const{data:u}=await sb.from('profiles').select('id,name,phone,email,role,suspended,created_at').order('created_at',{ascending:false});
+  admUsers=(u||[]).filter(x=>x.role!=='admin'&&x.role!=='support');uc=admUsers.length;
+  const r1=await sb.from('messages').select('id',{count:'exact',head:true});const r2=await sb.from('groups').select('id',{count:'exact',head:true});const r3=await sb.from('statuses').select('id',{count:'exact',head:true});
+  mc=r1.count||0;gc=r2.count||0;sc=r3.count||0;
+  const g=document.createElement('div');g.className='stg';
+  const tile=(n,v)=>{const c=document.createElement('div');c.className='stc';const b=document.createElement('b');b.textContent=v;const s=document.createElement('span');s.textContent=n;c.append(b,s);return c};
+  g.append(tile('Total users',uc),tile('Online now',[...online].filter(id=>admUsers.some(x=>x.id===id)).length),tile('Messages sent',mc),tile('Active groups',gc));l.append(g);
+  const bx=document.createElement('div');bx.className='bcx';const bt=document.createElement('div');bt.style.cssText='flex:1';bt.innerHTML='<b style="font-weight:600">Broadcast</b><div style="color:var(--mu);font-size:13px">Send a message to every user</div>';const bb=document.createElement('button');bb.textContent='Send';bb.onclick=sendBroadcast;bx.append(bt,bb);l.append(bx)}
+ const tabs=document.createElement('div');tabs.className='tbs';
+ const mktab=(k,label)=>{const t=document.createElement('span');t.textContent=label;if(admTab===k)t.classList.add('on');t.onclick=()=>{admTab=k;loadAdm()};tabs.append(t)};
+ if(ME_ROLE==='admin')mktab('users','Users ('+uc+')');mktab('reports','Reports');mktab('support','Support');
+ l.append(tabs);
+ if(admTab==='users'&&ME_ROLE==='admin'){
+  const sb2=document.createElement('input');sb2.className='srbox';sb2.placeholder='Search by name, phone or email';sb2.oninput=()=>renderUsers(sb2.value);l.append(sb2);
+  const hold=document.createElement('div');hold.id='adu';l.append(hold);renderUsers('')}
+ if(admTab==='reports'){const h=document.createElement('div');h.className='hd2';h.textContent='Reported messages';l.append(h);
+  const{data:rp}=await sb.from('reports').select('*').order('created_at',{ascending:false});
+  if(!rp||!rp.length){const e=document.createElement('div');e.className='empty';e.textContent='No reports right now.';l.append(e)}
+  (rp||[]).forEach(r=>{const c=document.createElement('div');c.className='uc';const w=document.createElement('div');w.className='w2';
+   const b=document.createElement('b');b.textContent='Reason: '+r.reason;const fl=document.createElement('div');fl.className='fl2';
+   const l1=document.createElement('div');l1.innerHTML='<span>Reported content</span>';const l1b=document.createElement('b');l1b.textContent=r.content||'(none)';l1.appendChild(document.createElement('br'));l1.append(l1b);
+   const l2=document.createElement('div');l2.textContent='By '+(P[r.reporter_id]?dn(P[r.reporter_id]):'unknown')+' \u00b7 '+tL(r.created_at)+' '+hm(r.created_at);
+   fl.append(l1,l2);w.append(b,fl);const row=document.createElement('div');row.className='actrow';const btn=document.createElement('button');btn.style.cssText='background:var(--g);color:#fff';btn.textContent='Resolve';btn.onclick=async()=>{await sb.from('reports').delete().eq('id',r.id);loadAdm()};row.append(btn);w.append(row);c.append(w);l.append(c)})}
+ if(admTab==='support'){const h=document.createElement('div');h.className='hd2';h.textContent='Contact support messages';l.append(h);
+  const{data:cm}=await sb.from('support_messages').select('*').order('created_at',{ascending:false});
+  if(!cm||!cm.length){const e=document.createElement('div');e.className='empty';e.textContent='No messages right now.';l.append(e)}
+  (cm||[]).forEach(r=>{const c=document.createElement('div');c.className='uc';const w=document.createElement('div');w.className='w2';
+   const u=P[r.user_id];const b=document.createElement('b');b.textContent=u?dn(u):'Unknown user';const fl=document.createElement('div');fl.className='fl2';
+   if(u){const e1=document.createElement('div');e1.textContent=u.phone+(u.email?' \u00b7 '+u.email:'');fl.append(e1)}
+   const e2=document.createElement('div');e2.style.cssText='white-space:pre-wrap;color:var(--tx);margin-top:4px';e2.textContent=r.body;
+   const e3=document.createElement('div');e3.textContent=tL(r.created_at)+' '+hm(r.created_at);fl.append(e2,e3);w.append(b,fl);c.append(w);l.append(c)})}}
+function renderUsers(q){const hold=$('adu');if(!hold)return;q=(q||'').toLowerCase();hold.innerHTML='';
+ admUsers.filter(x=>(x.name+' '+x.phone+' '+(x.email||'')).toLowerCase().includes(q)).forEach(x=>{
+  const c=document.createElement('div');c.className='uc';const a=av(x);a.style.cssText+=';width:46px;height:46px;flex:none';
+  const w=document.createElement('div');w.className='w2';const b=document.createElement('b');b.textContent=x.name;
+  const on=online.has(x.id);const chip=document.createElement('span');chip.className='chip '+(x.suspended?'sus':on?'on':'off');chip.textContent=x.suspended?'Suspended':on?'Active now':'Offline';b.append(chip);
+  const fl=document.createElement('div');fl.className='fl2';
+  const row=(k,v)=>{const d=document.createElement('div');d.innerHTML='<span>'+k+': </span>';const bb=document.createElement('b');bb.textContent=v;d.append(bb);return d};
+  fl.append(row('Phone',x.phone),row('Email',x.email||'\u2014'),row('Joined',tL(x.created_at)));
+  const note=document.createElement('div');note.style.cssText='font-size:12px;color:var(--mu);margin-top:4px';note.textContent='PIN: encrypted, not visible to anyone';fl.append(note);
+  w.append(b,fl);const ar=document.createElement('div');ar.className='actrow';const btn=document.createElement('button');btn.style.cssText=x.suspended?'background:var(--g);color:#fff':'background:#4a1515;color:#ff6b6b';btn.textContent=x.suspended?'Unsuspend':'Suspend';
+  btn.onclick=async()=>{await sb.from('profiles').update({suspended:!x.suspended}).eq('id',x.id);loadAdm()};ar.append(btn);w.append(ar);
+  c.append(a,w);hold.append(c)})}
 async function sendBroadcast(){const t=await ask('Announcement text to send to every user','');if(!t)return;const{error}=await sb.from('broadcasts').insert({body:t,sender_id:me});msg(error?error.message:'Announcement sent',!error)}
 async function enPush(){if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return msg('Push is not supported in this app. Open mychat in Chrome or Edge and install it from there.');
  try{if(await Notification.requestPermission()!=='granted')return msg('Notification permission was denied');
