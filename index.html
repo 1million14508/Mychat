@@ -162,6 +162,7 @@ const visible=u=>u.id!==me&&!(u.role==='admin'||u.role==='support')&&!u.suspende
 async function boot(){const{data:{session}}=await sb.auth.getSession();if(!session)return show('s-phone');
  me=session.user.id;ME_EMAIL=session.user.email;await prof();const{data:mep}=await sb.from('profiles').select('role').eq('id',me).maybeSingle();ME_ROLE=(mep&&mep.role)||'user';
  if(!P[me]){if(phone)return show('s-setup');await sb.auth.signOut();return show('s-phone')}
+ if(P[me].suspended){await sb.auth.signOut();show('s-phone');msg('This account has been banned.');return}
  const{data:ms}=await sb.from('messages').select('*').order('created_at').limit(1000);all=ms||[];await loadG();
  drawList();connect();show('s-list')}
 function drawList(){const q=$('q').value.toLowerCase(),l=$('lst');l.innerHTML='';
@@ -235,7 +236,7 @@ function sub(k){const T={acc:'Account',prv:'Privacy',cht:'Chats',ntf:'Notificati
  if(k==='prv')tg('Show when I am online','ol');
  if(k==='cht'){sel('Theme','th',[['auto','System default'],['light','Light'],['dark','Dark']],setTh);sel('Chat wallpaper','wp',[['d','Default'],['p','Plain'],['g','Green'],['b','Blue']],v=>{try{localStorage.wp=v}catch(e){}})}
  if(k==='ntf'){tg('Message sound','ns');tg('Call ringtone','nr');it('Enable push notifications',enPush)}
- if(k==='hlp'){it('Test microphone',micTest);it('Test file picker',fileTest);if(ME_ROLE==='admin'||ME_ROLE==='support')it('Open control panel',openAdm);it('mychat: private messaging');it('Version 4.1')}
+ if(k==='hlp'){it('Test microphone',micTest);it('Test file picker',fileTest);if(ME_ROLE==='admin'||ME_ROLE==='support')it('Open control panel',openAdm);it('mychat: private messaging');it('Version 4.2')}
  show('s-sub')}
 let lp=false;const pins=()=>{try{return JSON.parse(localStorage.pins||'[]')}catch(e){return[]}},pn=id=>pins().includes(id)?1:0;
 function tp(id){const p=pins(),i=p.indexOf(id);i<0?p.push(id):p.splice(i,1);try{localStorage.pins=JSON.stringify(p)}catch(e){}lp=true;drawList();msg(i<0?'Chat pinned':'Chat unpinned',1)}
@@ -294,13 +295,17 @@ function renderUsers(q){const hold=$('adu');if(!hold)return;q=(q||'').toLowerCas
  admUsers.filter(x=>(x.name+' '+x.phone+' '+(x.email||'')).toLowerCase().includes(q)).forEach(x=>{
   const c=document.createElement('div');c.className='uc';const a=av(x);a.style.cssText+=';width:46px;height:46px;flex:none';
   const w=document.createElement('div');w.className='w2';const b=document.createElement('b');b.textContent=x.name;
-  const on=online.has(x.id);const chip=document.createElement('span');chip.className='chip '+(x.suspended?'sus':on?'on':'off');chip.textContent=x.suspended?'Suspended':on?'Active now':'Offline';b.append(chip);
+  const on=online.has(x.id);const chip=document.createElement('span');chip.className='chip '+(x.suspended?'sus':on?'on':'off');chip.textContent=x.suspended?'Banned':on?'Active now':'Offline';b.append(chip);
   const fl=document.createElement('div');fl.className='fl2';
   const row=(k,v)=>{const d=document.createElement('div');d.innerHTML='<span>'+k+': </span>';const bb=document.createElement('b');bb.textContent=v;d.append(bb);return d};
   fl.append(row('Phone',x.phone),row('Email',x.email||'\u2014'),row('Joined',tL(x.created_at)));
   const note=document.createElement('div');note.style.cssText='font-size:12px;color:var(--mu);margin-top:4px';note.textContent='PIN: encrypted, not visible to anyone';fl.append(note);
-  w.append(b,fl);const ar=document.createElement('div');ar.className='actrow';const btn=document.createElement('button');btn.style.cssText=x.suspended?'background:var(--g);color:#fff':'background:#4a1515;color:#ff6b6b';btn.textContent=x.suspended?'Unsuspend':'Suspend';
-  btn.onclick=async()=>{await sb.from('profiles').update({suspended:!x.suspended}).eq('id',x.id);loadAdm()};ar.append(btn);w.append(ar);
+  w.append(b,fl);const ar=document.createElement('div');ar.className='actrow';const btn=document.createElement('button');btn.style.cssText=x.suspended?'background:var(--g);color:#fff':'background:#4a1515;color:#ff6b6b';btn.textContent=x.suspended?'Unban':'Ban';
+  btn.onclick=async()=>{await sb.from('profiles').update({suspended:!x.suspended}).eq('id',x.id);loadAdm()};
+  const del=document.createElement('button');del.style.cssText='background:#4a1515;color:#ff6b6b';del.textContent='Delete account';
+  del.onclick=async()=>{const sure=await ask('Type DELETE to permanently remove the account of '+x.name+'. They will be able to sign up again with the same number and email.','');if(sure!=='DELETE')return;
+   const{error}=await sb.functions.invoke('admin-delete-user',{body:{user_id:x.id}});msg(error?('Delete failed: '+error.message):'Account deleted',!error);if(!error)loadAdm()};
+  ar.append(btn,del);w.append(ar);
   c.append(a,w);hold.append(c)})}
 async function sendBroadcast(){const t=await ask('Announcement text to send to every user','');if(!t)return;const{error}=await sb.from('broadcasts').insert({body:t,sender_id:me});msg(error?error.message:'Announcement sent',!error)}
 async function enPush(){if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return msg('Push is not supported in this app. Open mychat in Chrome or Edge and install it from there.');
