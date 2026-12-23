@@ -142,9 +142,12 @@ const hm=d=>new Date(d).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
 const dayL=d=>{const x=new Date(d).toDateString(),n=new Date();return x===n.toDateString()?'Today':x===new Date(n-864e5).toDateString()?'Yesterday':new Date(d).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'})};
 const tL=d=>{const l=dayL(d);return l==='Today'?hm(d):l==='Yesterday'?l:new Date(d).toLocaleDateString([],{day:'2-digit',month:'2-digit',year:'2-digit'})};
 const nm0=u=>C[u.id]||u.name,dn=u=>C[u.id]||u.phone;
-const STAFF={'dhairyacodes2012@gmail.com':{role:'support',name:'mychat Support',about:'Here to help with any issue, anytime.',icon:'\ud83c\udfa7',grad:'linear-gradient(135deg,#2563eb,#1e40af)'},'1million14508@gmail.com':{role:'admin',name:'mychat Admin',about:'Keeping mychat safe.',icon:'\ud83d\udee1\ufe0f',grad:'linear-gradient(135deg,#a855f7,#6d28d9)'}};
+const STAFF={'dhairyacodes2012@gmail.com':{role:'support',name:'mychat Support',about:'Here to help with any issue, anytime.',grad:'linear-gradient(135deg,#2563eb,#0f2e73)',
+  svg:'<svg viewBox="0 0 64 64" width="62%" height="62%"><circle cx="32" cy="27" r="13" fill="#fff"/><path d="M14 27a18 18 0 0136 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="10" y="24" width="7" height="13" rx="3.5" fill="#fff"/><rect x="47" y="24" width="7" height="13" rx="3.5" fill="#fff"/><path d="M32 40c-5 0-7 2-7 2v4a7 7 0 0014 0v-4s-2-2-7-2z" fill="#fff"/><path d="M50 39v6a4 4 0 01-4 4H34l-6 5v-5h-2" fill="none"/><g><rect x="40" y="38" width="20" height="14" rx="6" fill="#fff"/><path d="M44 52l-4 5v-5z" fill="#fff"/><circle cx="46" cy="45" r="1.6" fill="#2563eb"/><circle cx="50" cy="45" r="1.6" fill="#2563eb"/><circle cx="54" cy="45" r="1.6" fill="#2563eb"/></g></svg>'},
+ '1million14508@gmail.com':{role:'admin',name:'mychat Admin',about:'Keeping mychat safe.',grad:'linear-gradient(135deg,#8b5cf6,#4c1d95)',
+  svg:'<svg viewBox="0 0 64 64" width="70%" height="70%"><polygon points="32,6 54,14 54,30 32,58 10,30 10,14" fill="#fff" opacity="0.18"/><text x="32" y="38" font-family="Arial,sans-serif" font-weight="900" font-size="15" fill="#fff" text-anchor="middle" transform="rotate(-8 32 32)">ADMIN</text></svg>'}};
 const av=u=>{const a=document.createElement('div');a.className='av';const st=u.role==='admin'||u.role==='support'?Object.values(STAFF).find(s=>s.role===u.role):null;
- if(st){a.textContent=st.icon;a.style.background=st.grad;a.style.boxShadow='0 0 0 2px #0000,0 2px 10px #0004';a.style.position='relative';
+ if(st){a.innerHTML=st.svg;a.style.background=st.grad;a.style.display='flex';a.style.alignItems='center';a.style.justifyContent='center';a.style.boxShadow='0 2px 10px #0004';a.style.position='relative';
   const bd=document.createElement('span');bd.textContent='\u2713';bd.style.cssText='position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#25d366;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--pn)';a.append(bd)}
  else if(u.avatar){a.style.background=`url(${u.avatar}) center/cover`}else{a.textContent=ini(nm0(u));a.style.background=col(u.id)}return a};
 async function step1(){phone=$('ph').value.replace(/[^\d+]/g,'');
@@ -245,7 +248,7 @@ function sub(k){const T={acc:'Account',prv:'Privacy',cht:'Chats',ntf:'Notificati
  if(k==='prv')tg('Show when I am online','ol');
  if(k==='cht'){sel('Theme','th',[['auto','System default'],['light','Light'],['dark','Dark']],setTh);sel('Chat wallpaper','wp',[['d','Default'],['p','Plain'],['g','Green'],['b','Blue']],v=>{try{localStorage.wp=v}catch(e){}})}
  if(k==='ntf'){tg('Message sound','ns');tg('Call ringtone','nr');it('Enable push notifications',enPush)}
- if(k==='hlp'){it('Test microphone',micTest);it('Test file picker',fileTest);if(ME_ROLE==='admin'||ME_ROLE==='support')it('Open control panel',openAdm);it('mychat: private messaging');it('Version 4.4')}
+ if(k==='hlp'){it('Test microphone',micTest);it('Test file picker',fileTest);if(ME_ROLE==='admin'||ME_ROLE==='support')it('Open control panel',openAdm);it('mychat: private messaging');it('Version 4.5')}
  show('s-sub')}
 let lp=false;const pins=()=>{try{return JSON.parse(localStorage.pins||'[]')}catch(e){return[]}},pn=id=>pins().includes(id)?1:0;
 function tp(id){const p=pins(),i=p.indexOf(id);i<0?p.push(id):p.splice(i,1);try{localStorage.pins=JSON.stringify(p)}catch(e){}lp=true;drawList();msg(i<0?'Chat pinned':'Chat unpinned',1)}
@@ -266,7 +269,8 @@ const u8=b=>{const p='='.repeat((4-b.length%4)%4),x=atob((b+p).replace(/-/g,'+')
 async function deleteMyAccount(){const sure=await ask('Type DELETE to permanently delete your own mychat account. Your messages, groups and status will be removed. You can sign up again later with the same number and email.','');if(sure!=='DELETE')return;
  const{error}=await sb.functions.invoke('admin-delete-user',{body:{user_id:me}});if(error)return msg('Delete failed: '+error.message);
  await sb.auth.signOut();location.reload()}
-async function contactSupport(){const t=await ask('Describe your issue. Support will see this message.','');if(!t)return;const{error}=await sb.from('support_messages').insert({user_id:me,body:t});msg(error?error.message:'Sent to support',!error)}
+function getSupportAcct(){return Object.values(P).find(u=>u.role==='support')}
+function contactSupport(){const s=getSupportAcct();if(!s)return msg('Support is not available right now.');openChat(s)}
 function reportThis(kind,content){ask('Why are you reporting this?','').then(async reason=>{if(!reason)return;const{error}=await sb.from('reports').insert({kind,content,reason,reporter_id:me});msg(error?error.message:'Reported. Thank you.',!error)})}
 let admTab='users',admUsers=[];
 async function openAdm(){admTab=ME_ROLE==='admin'?'users':'reports';await loadAdm();show('s-adm')}
@@ -295,14 +299,9 @@ async function loadAdm(){const l=$('adl');l.innerHTML='';
    const l1=document.createElement('div');l1.innerHTML='<span>Reported content</span>';const l1b=document.createElement('b');l1b.textContent=r.content||'(none)';l1.appendChild(document.createElement('br'));l1.append(l1b);
    const l2=document.createElement('div');l2.textContent='By '+(P[r.reporter_id]?dn(P[r.reporter_id]):'unknown')+' \u00b7 '+tL(r.created_at)+' '+hm(r.created_at);
    fl.append(l1,l2);w.append(b,fl);const row=document.createElement('div');row.className='actrow';const btn=document.createElement('button');btn.style.cssText='background:var(--g);color:#fff';btn.textContent='Resolve';btn.onclick=async()=>{await sb.from('reports').delete().eq('id',r.id);loadAdm()};row.append(btn);w.append(row);c.append(w);l.append(c)})}
- if(admTab==='support'){const h=document.createElement('div');h.className='hd2';h.textContent='Contact support messages';l.append(h);
-  const{data:cm}=await sb.from('support_messages').select('*').order('created_at',{ascending:false});
-  if(!cm||!cm.length){const e=document.createElement('div');e.className='empty';e.textContent='No messages right now.';l.append(e)}
-  (cm||[]).forEach(r=>{const c=document.createElement('div');c.className='uc';const w=document.createElement('div');w.className='w2';
-   const u=P[r.user_id];const b=document.createElement('b');b.textContent=u?dn(u):'Unknown user';const fl=document.createElement('div');fl.className='fl2';
-   if(u){const e1=document.createElement('div');e1.textContent=u.phone+(u.email?' \u00b7 '+u.email:'');fl.append(e1)}
-   const e2=document.createElement('div');e2.style.cssText='white-space:pre-wrap;color:var(--tx);margin-top:4px';e2.textContent=r.body;
-   const e3=document.createElement('div');e3.textContent=tL(r.created_at)+' '+hm(r.created_at);fl.append(e2,e3);w.append(b,fl);c.append(w);l.append(c)})}}
+ if(admTab==='support'){const h=document.createElement('div');h.className='hd2';h.textContent='Support chats';l.append(h);
+  const e=document.createElement('div');e.className='empty';e.textContent='Users now message Support directly, like any normal chat. Go to Chats to see and reply to them there.';l.append(e);
+  const bb=document.createElement('button');bb.className='btn';bb.style.margin='0 14px';bb.style.width='calc(100% - 28px)';bb.textContent='Open Chats';bb.onclick=()=>{drawList();show('s-list')};l.append(bb)}}
 function renderUsers(q){const hold=$('adu');if(!hold)return;q=(q||'').toLowerCase();hold.innerHTML='';
  admUsers.filter(x=>(x.name+' '+x.phone+' '+(x.email||'')).toLowerCase().includes(q)).forEach(x=>{
   const c=document.createElement('div');c.className='uc';const a=av(x);a.style.cssText+=';width:46px;height:46px;flex:none';
