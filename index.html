@@ -142,7 +142,9 @@ const hm=d=>new Date(d).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
 const dayL=d=>{const x=new Date(d).toDateString(),n=new Date();return x===n.toDateString()?'Today':x===new Date(n-864e5).toDateString()?'Yesterday':new Date(d).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'})};
 const tL=d=>{const l=dayL(d);return l==='Today'?hm(d):l==='Yesterday'?l:new Date(d).toLocaleDateString([],{day:'2-digit',month:'2-digit',year:'2-digit'})};
 const nm0=u=>C[u.id]||u.name,dn=u=>C[u.id]||u.phone;
-const av=u=>{const a=document.createElement('div');a.className='av';if(u.avatar)a.style.background=`url(${u.avatar}) center/cover`;else{a.textContent=ini(nm0(u));a.style.background=col(u.id)}return a};
+const STAFF={'dhairyacodes2012@gmail.com':{role:'support',name:'mychat Support',about:'Here to help with any issue, anytime.',icon:'\ud83c\udfa7',color:'#1f6feb'},'1million14508@gmail.com':{role:'admin',name:'mychat Admin',about:'Keeping mychat safe.',icon:'\ud83d\udee1\ufe0f',color:'#8e44ad'}};
+const av=u=>{const a=document.createElement('div');a.className='av';const st=u.role==='admin'||u.role==='support'?Object.values(STAFF).find(s=>s.role===u.role):null;
+ if(st){a.textContent=st.icon;a.style.background=st.color}else if(u.avatar){a.style.background=`url(${u.avatar}) center/cover`}else{a.textContent=ini(nm0(u));a.style.background=col(u.id)}return a};
 async function step1(){phone=$('ph').value.replace(/[^\d+]/g,'');
  if(!/^\+\d{8,15}$/.test(phone))return msg('Enter the number with country code, e.g. +919876543210');
  const{data:em}=await sb.rpc('email_for_phone',{p:phone});if(em){email=em;show('s-pin')}else show('s-email')}
@@ -151,11 +153,14 @@ async function sendCode(){email=$('em').value.trim().toLowerCase();const{error}=
 async function forgot(){const{error}=await sb.auth.signInWithOtp({email});if(error)return msg(error.message);show('s-code')}
 async function verify(){const{data,error}=await sb.auth.verifyOtp({email,token:$('cd').value.trim(),type:'email'});if(error)return msg('Wrong or expired code');
  const{data:ex}=await sb.from('profiles').select('id').eq('id',data.user.id).maybeSingle();reset=!!ex;
- $('nm').style.display=reset?'none':'';$('sh').textContent=reset?'New PIN':'Create account';show('s-setup')}
-async function setup(){const n=$('nm').value.trim(),p=$('np').value;
+ const st=STAFF[email];
+ if(st&&!reset){$('nm').style.display='none';$('sh').textContent='Set up '+st.name;msg('This number is registered as '+st.name+'. Your name and bio are set automatically.',1)}
+ else{$('nm').style.display=reset?'none':'';$('sh').textContent=reset?'New PIN':'Create account'}
+ show('s-setup')}
+async function setup(){const st=STAFF[email];const n=st?st.name:$('nm').value.trim(),p=$('np').value;
  if((!reset&&!n)||!/^\d{6}$/.test(p))return msg(reset?'Enter a 6-digit PIN':'Enter your name and a 6-digit PIN');
  const{error:e1}=await sb.auth.updateUser({password:p});if(e1)return msg(e1.message);
- if(!reset){const{data:{user}}=await sb.auth.getUser();const{error:e2}=await sb.from('profiles').insert({id:user.id,phone,email,name:n});if(e2)return msg(e2.message)}
+ if(!reset){const{data:{user}}=await sb.auth.getUser();const row={id:user.id,phone,email,name:n};if(st)row.about=st.about;const{error:e2}=await sb.from('profiles').insert(row);if(e2)return msg(e2.message)}
  boot()}
 async function prof(){const{data}=await sb.from('profiles').select('id,name,phone,about,avatar,role,suspended');P={};(data||[]).forEach(u=>P[u.id]=u);C={};if(me){const{data:c}=await sb.from('contacts').select('contact_id,name').eq('owner_id',me);(c||[]).forEach(x=>C[x.contact_id]=x.name)}}
 const visible=u=>u.id!==me&&!(u.role==='admin'||u.role==='support')&&!u.suspended;
@@ -236,7 +241,7 @@ function sub(k){const T={acc:'Account',prv:'Privacy',cht:'Chats',ntf:'Notificati
  if(k==='prv')tg('Show when I am online','ol');
  if(k==='cht'){sel('Theme','th',[['auto','System default'],['light','Light'],['dark','Dark']],setTh);sel('Chat wallpaper','wp',[['d','Default'],['p','Plain'],['g','Green'],['b','Blue']],v=>{try{localStorage.wp=v}catch(e){}})}
  if(k==='ntf'){tg('Message sound','ns');tg('Call ringtone','nr');it('Enable push notifications',enPush)}
- if(k==='hlp'){it('Test microphone',micTest);it('Test file picker',fileTest);if(ME_ROLE==='admin'||ME_ROLE==='support')it('Open control panel',openAdm);it('mychat: private messaging');it('Version 4.2')}
+ if(k==='hlp'){it('Test microphone',micTest);it('Test file picker',fileTest);if(ME_ROLE==='admin'||ME_ROLE==='support')it('Open control panel',openAdm);it('mychat: private messaging');it('Version 4.3')}
  show('s-sub')}
 let lp=false;const pins=()=>{try{return JSON.parse(localStorage.pins||'[]')}catch(e){return[]}},pn=id=>pins().includes(id)?1:0;
 function tp(id){const p=pins(),i=p.indexOf(id);i<0?p.push(id):p.splice(i,1);try{localStorage.pins=JSON.stringify(p)}catch(e){}lp=true;drawList();msg(i<0?'Chat pinned':'Chat unpinned',1)}
