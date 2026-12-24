@@ -94,6 +94,7 @@ input,select,textarea{font:inherit;padding:14px;border:0;border-bottom:2px solid
 <div class="sr"><input id="q" placeholder="Search" oninput="drawList()"></div><div class="chips"><span data-k="all" class="on" onclick="flt('all')">All</span><span data-k="unread" onclick="flt('unread')">Unread</span><span data-k="favs" onclick="flt('favs')">Favorites</span><span data-k="groups" onclick="flt('groups')">Groups</span></div><div id="lst"></div><button class="fab" onclick="openNC()" aria-label="New chat"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zm-3 9h-4v4h-2v-4H7V9h4V5h2v4h4z"/></svg></button><nav class="nv"><button class="on" onclick="drawList();show('s-list')">Chats</button><button class="" onclick="openSt()">Updates</button><button onclick="openCl()">Calls</button></nav></section>
 <section class="s" id="s-chat" hidden><div class="top"><button onclick="back()" aria-label="Wapas" style="font-size:22px">&larr;</button><div class="av" id="ca"></div><div style="flex:1"><b id="cn"></b><small id="cs"></small></div><button id="sv" hidden onclick="addC(peer)">Save</button><button id="cb1" onclick="startCall(0)" aria-label="Voice call" style="font-size:20px">&#128222;</button><button id="cb2" onclick="startCall(1)" aria-label="Video call" style="font-size:20px">&#127909;</button></div><div id="ms"></div>
 <div class="bar"><label class="at">&#128206;<input type="file" accept="image/*" onchange="chImg(this)"></label><input id="tx" placeholder="Message" oninput="typ()" onkeydown="if(event.key==='Enter')send()"><button onclick="send()" aria-label="Send">&#10148;</button></div></section>
+<section class="s" id="s-bcv" hidden><div class="top lt"><button onclick="drawList();show('s-list')" aria-label="Back" style="font-size:22px">&larr;</button><h3>mychat announcements</h3></div><div id="bcl" style="flex:1;overflow:auto;padding:10px;background:var(--bg);display:flex;flex-direction:column;gap:4px"></div></section>
 <section class="s" id="s-adm" hidden><div class="top lt"><button onclick="back()" aria-label="Back" style="font-size:22px">&larr;</button><h3>Control panel</h3></div><div id="adl" style="flex:1;overflow:auto"></div></section>
 <section class="s" id="s-ng" hidden><div class="top"><button onclick="back()" aria-label="Back" style="font-size:22px">&larr;</button><h3>New group</h3></div>
 <div class="form" style="overflow:auto"><input id="gn" placeholder="Group name" maxlength="40"><div id="gu"></div><button class="btn" onclick="go(this,mkG)">Create group</button></div></section>
@@ -174,9 +175,21 @@ async function boot(){const{data:{session}}=await sb.auth.getSession();if(!sessi
  if(!P[me]){if(phone)return show('s-setup');await sb.auth.signOut();return show('s-phone')}
  if(P[me].suspended){await sb.auth.signOut();show('s-phone');msg('This account has been banned.');return}
  const st=STAFF[ME_EMAIL];if(st&&(P[me].name!==st.name||P[me].about!==st.about)){await sb.from('profiles').update({name:st.name,about:st.about}).eq('id',me);P[me].name=st.name;P[me].about=st.about}
- const{data:ms}=await sb.from('messages').select('*').order('created_at').limit(1000);all=ms||[];await loadG();
+ const{data:ms}=await sb.from('messages').select('*').order('created_at').limit(1000);all=ms||[];await loadG();await loadBC();
  drawList();connect();show('s-list')}
+let BC=[];
+async function loadBC(){const{data}=await sb.from('broadcasts').select('*').order('created_at',{ascending:false}).limit(30);BC=data||[]}
+function bcSeen(){try{return localStorage.bcSeen||''}catch(e){return''}}
+function bcUnread(){return BC.length&&BC[0].created_at>bcSeen()}
+function openBC(){const l=$('bcl');l.innerHTML='';[...BC].reverse().forEach(b=>{const d=document.createElement('div');d.className='b th';d.style.maxWidth='90%';d.append(document.createTextNode(b.body));const t=document.createElement('span');t.className='t';t.append(tL(b.created_at)+' '+hm(b.created_at));d.append(t);l.append(d)});l.scrollTop=1e9;
+ if(BC.length){try{localStorage.bcSeen=BC[0].created_at}catch(e){}}
+ show('s-bcv')}
 function drawList(){const q=$('q').value.toLowerCase(),l=$('lst');l.innerHTML='';
+ if(BC.length&&!q&&FL==='all'&&!AR){const d=document.createElement('div');d.className='row';
+  const a=document.createElement('div');a.className='av';a.style.background='linear-gradient(135deg,#25d366,#075e54)';a.style.display='flex';a.style.alignItems='center';a.style.justifyContent='center';a.textContent='\ud83d\udce3';
+  const w=document.createElement('div');w.className='w';const l1=document.createElement('div');l1.className='l1';const nm=document.createElement('b');nm.textContent='mychat';const t=document.createElement('span');t.className='tm'+(bcUnread()?' on':'');t.textContent=tL(BC[0].created_at);l1.append(nm,t);
+  const l2=document.createElement('div');l2.className='l2';const pv=document.createElement('span');pv.textContent=BC[0].body;l2.append(pv);if(bcUnread()){const e=document.createElement('em');e.textContent='New';l2.append(e)}
+  w.append(l1,l2);d.append(a,w);d.onclick=openBC;l.append(d)}
  const rows=Object.values(P).filter(u=>visible(u)&&(dn(u)+u.name+u.phone).toLowerCase().includes(q)).map(u=>{const ms=all.filter(m=>m.sender_id===u.id||m.receiver_id===u.id);return{u,last:ms[ms.length-1],un:ms.filter(m=>m.receiver_id===me&&!m.seen).length}});
  const gr=G.filter(g=>g.name.toLowerCase().includes(q)).map(g=>{const ms=gall.filter(m=>m.group_id===g.id);return{u:{id:g.id,name:g.name,phone:g.name,avatar:g.avatar,group:1},last:ms[ms.length-1],un:0}});
  const tm=r=>r.last?+new Date(r.last.created_at):0;
@@ -248,7 +261,7 @@ function sub(k){const T={acc:'Account',prv:'Privacy',cht:'Chats',ntf:'Notificati
  if(k==='prv')tg('Show when I am online','ol');
  if(k==='cht'){sel('Theme','th',[['auto','System default'],['light','Light'],['dark','Dark']],setTh);sel('Chat wallpaper','wp',[['d','Default'],['p','Plain'],['g','Green'],['b','Blue']],v=>{try{localStorage.wp=v}catch(e){}})}
  if(k==='ntf'){tg('Message sound','ns');tg('Call ringtone','nr');it('Enable push notifications',enPush)}
- if(k==='hlp'){it('Test microphone',micTest);it('Test file picker',fileTest);if(ME_ROLE==='admin'||ME_ROLE==='support')it('Open control panel',openAdm);it('mychat: private messaging');it('Version 4.5')}
+ if(k==='hlp'){it('Test microphone',micTest);it('Test file picker',fileTest);if(ME_ROLE==='admin'||ME_ROLE==='support')it('Open control panel',openAdm);it('mychat: private messaging');it('Version 4.6')}
  show('s-sub')}
 let lp=false;const pins=()=>{try{return JSON.parse(localStorage.pins||'[]')}catch(e){return[]}},pn=id=>pins().includes(id)?1:0;
 function tp(id){const p=pins(),i=p.indexOf(id);i<0?p.push(id):p.splice(i,1);try{localStorage.pins=JSON.stringify(p)}catch(e){}lp=true;drawList();msg(i<0?'Chat pinned':'Chat unpinned',1)}
@@ -318,7 +331,8 @@ function renderUsers(q){const hold=$('adu');if(!hold)return;q=(q||'').toLowerCas
    const{error}=await sb.functions.invoke('admin-delete-user',{body:{user_id:x.id}});msg(error?('Delete failed: '+error.message):'Account deleted',!error);if(!error)loadAdm()};
   ar.append(btn,del);w.append(ar);
   c.append(a,w);hold.append(c)})}
-async function sendBroadcast(){const t=await ask('Announcement text to send to every user','');if(!t)return;const{error}=await sb.from('broadcasts').insert({body:t,sender_id:me});msg(error?error.message:'Announcement sent',!error)}
+async function sendBroadcast(){const t=await ask('Announcement text to send to every user','');if(!t)return;const{error}=await sb.from('broadcasts').insert({body:t,sender_id:me});msg(error?error.message:'Announcement sent',!error);
+ if(!error)Object.values(P).filter(u=>u.id!==me&&u.role!=='admin'&&u.role!=='support').forEach(u=>ping(u.id,'mychat',t,'broadcast'))}
 async function enPush(){if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return msg('Push is not supported in this app. Open mychat in Chrome or Edge and install it from there.');
  try{if(await Notification.requestPermission()!=='granted')return msg('Notification permission was denied');
   const r=await navigator.serviceWorker.ready;let sub=await r.pushManager.getSubscription();if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VK)});
@@ -398,6 +412,7 @@ function connect(){if(room)return;
  room.on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>{const m=p.new;if(all.some(x=>x.id===m.id))return;all.push(m);if(m.receiver_id===me&&pref('ns'))beep();if(peer&&m.sender_id===peer.id&&m.receiver_id===me){drawChat();markSeen()}else if(peer&&m.sender_id===me&&m.receiver_id===peer.id)drawChat();drawList()})
  .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages'},p=>{const m=all.find(x=>x.id===p.new.id);if(m){m.seen=p.new.seen;if(peer)drawChat();drawList()}})
  .on('postgres_changes',{event:'INSERT',schema:'public',table:'group_messages'},p=>{const m=p.new;if(gall.some(x=>x.id===m.id))return;gall.push(m);if(!G.some(g=>g.id===m.group_id))loadG().then(drawList);if(peer&&peer.group&&peer.id===m.group_id)drawChat();drawList()})
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'broadcasts'},p=>{if(BC.some(x=>x.id===p.new.id))return;BC.unshift(p.new);if(pref('ns'))beep();drawList()})
  .on('presence',{event:'sync'},()=>{online=new Set(Object.keys(room.presenceState()));st()})
  .on('broadcast',{event:'call'},({payload:p})=>onSig(p))
  .on('broadcast',{event:'typing'},({payload:p})=>{if(p.to===me&&peer&&p.from===peer.id){typing=true;st();clearTimeout(tt);tt=setTimeout(()=>{typing=false;st()},2000)}})
