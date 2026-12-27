@@ -12,6 +12,7 @@
 <style>
 :root{color-scheme:light dark;--g:light-dark(#008069,#00a884);--g2:#25d366;--bg:light-dark(#efeae2,#0b141a);--dot:light-dark(#0000000a,#ffffff08);--pn:light-dark(#fff,#111b21);--tx:light-dark(#111b21,#e9edef);--mu:light-dark(#667781,#8696a0);--ln:light-dark(#e9edef,#222d34);--me:light-dark(#d9fdd3,#005c4b);--th:light-dark(#fff,#202c33);--hd:light-dark(#008069,#1f2c34);--in:light-dark(#f0f2f5,#202c33)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button{border:0;font-family:inherit;cursor:pointer}
 html,body{height:100%;margin:0;font-family:Inter,system-ui,sans-serif;background:var(--pn);color:var(--tx)}
 .s{height:100dvh;display:flex;flex-direction:column}.s[hidden]{display:none}
 .hero{background:var(--hd);color:#fff;padding:calc(48px + env(safe-area-inset-top)) 24px 40px;text-align:center}
@@ -36,7 +37,7 @@ input,select,textarea{font:inherit;padding:14px;border:0;border-bottom:2px solid
 .l2 span{flex:1;color:var(--mu);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .l2 em{font-style:normal;background:var(--g2);color:#06251a;font-size:12px;font-weight:600;min-width:20px;height:20px;border-radius:10px;padding:0 6px;display:flex;align-items:center;justify-content:center}
 .empty{padding:40px 24px;color:var(--mu);text-align:center;line-height:1.6}
-#ms{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:3px;background:var(--bg) radial-gradient(var(--dot) 1.5px,transparent 1.5px) 0 0/20px 20px}
+#ms{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:3px;background:var(--bg) radial-gradient(var(--dot) 1.3px,transparent 1.3px) 0 0/24px 24px,radial-gradient(var(--dot) 1.3px,transparent 1.3px) 12px 12px/24px 24px}
 .dt{align-self:center;background:var(--th);color:var(--mu);font-size:12px;padding:4px 12px;border-radius:8px;margin:8px 0;box-shadow:0 1px 1px #0002}
 .b{max-width:80%;padding:6px 9px 4px;border-radius:9px;font-size:15px;line-height:1.35;word-wrap:break-word;white-space:pre-wrap;box-shadow:0 1px 1px #0002}
 .me{align-self:flex-end;background:var(--me);border-top-right-radius:2px}.th{align-self:flex-start;background:var(--th);border-top-left-radius:2px}
@@ -72,6 +73,7 @@ input,select,textarea{font:inherit;padding:14px;border:0;border-bottom:2px solid
 .rpk{display:flex;gap:10px;padding:6px 20px 14px;font-size:26px;justify-content:space-between}.rpk span{cursor:pointer}
 .rx{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}.rx span{background:var(--in);border-radius:10px;padding:1px 7px;font-size:12px}
 .del{font-style:italic;color:var(--mu)}
+.fwdq{float:right;margin:2px 0 0 8px;background:none;color:var(--mu);font-size:15px;opacity:.7;padding:0 2px}
 @keyframes bIn{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 .b{animation:bIn .16s ease;position:relative}
 .b.me{border-bottom-right-radius:3px}.b.th{border-bottom-left-radius:3px}
@@ -305,7 +307,7 @@ function sub(k){const T={acc:'Account',prv:'Privacy',cht:'Chats',ntf:'Notificati
  if(k==='prv'){tg('Show when I am online','ol');sel('Who can see my status','statusAud',[['everyone','Everyone on mychat'],['contacts','My contacts only']],v=>{try{localStorage.statusAud=v}catch(e){}})}
  if(k==='cht'){sel('Theme','th',[['auto','System default'],['light','Light'],['dark','Dark']],setTh);sel('Chat wallpaper','wp',[['d','Default'],['p','Plain'],['g','Green'],['b','Blue']],v=>{try{localStorage.wp=v}catch(e){}})}
  if(k==='ntf'){tg('Message sound','ns');tg('Call ringtone','nr');it('Enable push notifications',enPush)}
- if(k==='hlp'){it('Test microphone',micTest);it('Test file picker',fileTest);if(ME_ROLE==='admin'||ME_ROLE==='support')it('Open control panel',openAdm);it('mychat: private messaging');it('Version 5.1')}
+ if(k==='hlp'){it('Test microphone',micTest);it('Test file picker',fileTest);if(ME_ROLE==='admin'||ME_ROLE==='support')it('Open control panel',openAdm);it('mychat: private messaging');it('Version 5.2')}
  show('s-sub')}
 let lp=false;const pins=()=>{try{return JSON.parse(localStorage.pins||'[]')}catch(e){return[]}},pn=id=>pins().includes(id)?1:0;
 function tp(id){const p=pins(),i=p.indexOf(id);i<0?p.push(id):p.splice(i,1);try{localStorage.pins=JSON.stringify(p)}catch(e){}lp=true;drawList();msg(i<0?'Chat pinned':'Chat unpinned',1)}
@@ -520,7 +522,7 @@ async function onSig(p){if(p.to!==me)return;
 async function acc(){lg('in');ring(0);$('ca2').hidden=true;$('cst').textContent='Connecting...';try{await mk();await pc.setRemoteDescription({type:'offer',sdp:offer});await pc.setLocalDescription(await pc.createAnswer());await gather();sig({t:'answer',sdp:pc.localDescription.sdp})}catch(e){endCall(1);msg(micErr(e))}}
 function endCall(send){if(inc&&!pc)lg('miss');ring(0);clearInterval(ct);if(send&&cp&&room)sig({t:inc&&!pc?'decline':'end'});if(pc){pc.close();pc=null}if(ls){ls.getTracks().forEach(t=>t.stop());ls=null}$('rv').srcObject=null;$('lv').srcObject=null;cp=null;offer=null;inc=false;show(peer?'s-chat':'s-list')}
 function tgl(k){if(!ls)return;const t=k==='a'?ls.getAudioTracks()[0]:ls.getVideoTracks()[0];if(t){t.enabled=!t.enabled;$(k==='a'?'cm':'cc').style.opacity=t.enabled?1:.4}}
-function openChat(u){peer=u;typing=false;$('cn').textContent=dn(u);$('ca').replaceWith(Object.assign(av(u),{id:'ca'}));$('sv').hidden=!!C[u.id]||!!u.group;$('cb1').hidden=$('cb2').hidden=!!u.group;st();drawChat();show('s-chat');markSeen()}
+function openChat(u){peer=u;typing=false;cancelReply();$('csb').hidden=true;$('cn').textContent=dn(u);$('ca').replaceWith(Object.assign(av(u),{id:'ca'}));$('sv').hidden=!!C[u.id]||!!u.group;$('cb1').hidden=$('cb2').hidden=!!u.group;st();drawChat();show('s-chat');markSeen()}
 function st(){if(!peer)return;$('cs').textContent=peer.group?(GM[peer.id]||[]).map(i=>i===me?'You':P[i]?nm0(P[i]):'').join(', '):typing?'typing...':online.has(peer.id)?'online':''}
 function fmtBody(t){const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');let h=esc(t);
  h=h.replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/_([^_\n]+)_/g,'<i>$1</i>').replace(/~([^~\n]+)~/g,'<s>$1</s>').replace(/\n/g,'<br>');return h}
@@ -538,6 +540,7 @@ function drawChat(){const box=$('ms');box.innerHTML='';let ld='';try{box.style.b
   else{if(m.image){const i=document.createElement('img');i.src=m.image;i.className='mi';i.onclick=()=>{vi=[{image:m.image,body:m.body,user_id:m.sender_id,created_at:m.created_at}];vx=0;vb='s-chat';shw();show('s-sv')};d.append(i)}if(m.audio){const a=document.createElement('audio');a.controls=true;a.src=m.audio;a.className='va';d.append(a)}if(m.reply_body){const q=document.createElement('div');q.className='qt';const b=document.createElement('b');b.textContent=m.reply_name||'';const s2=document.createElement('span');s2.textContent=m.reply_body;q.append(b,s2);d.append(q)}if(m.body){const bt=document.createElement('span');bt.innerHTML=fmtBody(m.body);d.append(bt)}}
   let lp2;d.oncontextmenu=e=>{e.preventDefault();msgMenu(m,kind)};d.ontouchstart=()=>{lp2=setTimeout(()=>msgMenu(m,kind),550)};d.ontouchend=d.ontouchmove=()=>clearTimeout(lp2);
   d.append(rxEl(kind,m.id,true));
+  if(!m.deleted){const fw=document.createElement('button');fw.className='fwdq';fw.setAttribute('aria-label','Forward');fw.innerHTML='&#10548;';fw.onclick=e=>{e.stopPropagation();openForward(m,kind)};d.append(fw)}
   const t=document.createElement('span');t.className='t';if(m.edited&&!m.deleted)t.append('edited ');t.append(hm(m.created_at));
   if(m.sender_id===me&&!peer.group&&!m.deleted){const k=document.createElement('i');k.textContent=m.seen?' \u2713\u2713':' \u2713';if(m.seen)k.className='sn';t.append(k)}
   d.append(t);box.append(d)});box.scrollTop=1e9}
@@ -567,7 +570,7 @@ function connect(){if(room)return;
  .on('broadcast',{event:'call'},({payload:p})=>onSig(p))
  .on('broadcast',{event:'typing'},({payload:p})=>{if(p.to===me&&peer&&p.from===peer.id){typing=true;st();clearTimeout(tt);tt=setTimeout(()=>{typing=false;st()},2000)}})
  .subscribe(s=>{if(s==='SUBSCRIBED'){if(pref('ol'))room.track({t:Date.now()});syncNew()}})}
-async function back(){peer=null;await prof();await loadG();drawList();show('s-list')}
+async function back(){peer=null;cancelReply();try{$('csb').hidden=true}catch(e){}await prof();await loadG();drawList();show('s-list')}
 async function logout(){await sb.auth.signOut();location.reload()}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('ins').hidden=false});
 async function inst(){ip.prompt();await ip.userChoice;$('ins').hidden=true}
